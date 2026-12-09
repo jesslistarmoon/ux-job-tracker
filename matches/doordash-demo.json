@@ -1,0 +1,227 @@
+{
+  "posting_id": "doordash",
+  "sources": {
+    "input": {
+      "file": "examples/doordash/input.txt",
+      "sha256": "9ebaac11a24e5abd74474675307919e73b20da1629764467a031a36cae03fb40"
+    },
+    "review": {
+      "file": "examples/doordash/output-revised.json",
+      "sha256": "da7d2433bbfcfff1c1a9437e45fd80765063ced844081f98a985617615954ee4"
+    },
+    "portfolio": {
+      "file": "portfolios/course-projects.json",
+      "sha256": "612eec97fc6101717060590fcfcdce8484d7f656fbf29cbd708c8c1361ab93d6"
+    }
+  },
+  "job": {
+    "source_url": "https://job-boards.greenhouse.io/doordashusa/jobs/8188161",
+    "employer": "DoorDash",
+    "role": "Product Design, Entry-Level (2027 start)",
+    "assessment": {
+      "fit": "strong",
+      "reason": "Full-time new-grad product design in New York or San Francisco fits. The posting gives a 2027 start and lists merchant work as a possible team assignment.",
+      "evidence": "The role involves prototyping, user testing, and shipping features. Merchant work is one possible team placement.",
+      "uncertainties": [
+        "Confirm a summer 2027 start, since the posting only specifies 2027",
+        "Check whether your portfolio meets the AI case-study requirement",
+        "Team placement and B2B exposure are unspecified"
+      ],
+      "eligibility": "uncertain",
+      "eligibility_reason": "December 2026 fits the stated graduation cutoff. The required degree field, 2027 availability and AI-related portfolio case study need confirmation."
+    },
+    "deadline": "Applications for this position are accepted on an ongoing basis",
+    "dates": [
+      "Graduate by summer 2027",
+      "Start full-time in 2027"
+    ],
+    "required": [
+      "Bachelor’s or master’s degree in design or a technology-related field by summer 2027",
+      "Availability to start in 2027",
+      "Portfolio demonstrating design fundamentals and an AI case study",
+      "Prototyping with Figma and AI tools"
+    ],
+    "preferred": [],
+    "application_materials": {
+      "application": [],
+      "interview": [],
+      "unspecified": [
+        {
+          "item": "Portfolio with an AI-related case study",
+          "requirement": "required"
+        }
+      ]
+    },
+    "how_to_apply": "Use the form on the DoorDash posting.",
+    "status": "maybe"
+  },
+  "portfolio": {
+    "projects": [
+      {
+        "id": "motion-kitchen",
+        "name": "Motion Kitchen",
+        "summary": "An interactive motion playground for buttons, toasts, and drawers, with configurable motion, comparisons, saved recipes, sharing, and sign-in.",
+        "evidence": [
+          {
+            "id": "interactive-prototypes",
+            "text": "The working app lets users tune Speed, Bounce, and Weight and replay button, toast, and drawer interactions.",
+            "source": "PS3 README, What Motion Kitchen does. Copied behavior confirmed by the user for this summary."
+          },
+          {
+            "id": "saved-recipes",
+            "text": "The app supports sign-in and persistent saved and shared motion recipes.",
+            "source": "PS3 README, Implementation status and What Motion Kitchen does."
+          },
+          {
+            "id": "ai-assisted-development",
+            "text": "The course project was developed with AI assistance. The user's precise use of AI and verification remain unconfirmed.",
+            "source": "Course development record and user-approved summary. This fact does not establish a portfolio case study about AI."
+          }
+        ],
+        "questions": [
+          {
+            "id": "personal-contribution",
+            "text": "Which design decisions, iterations, and implementation contributions did you personally lead?"
+          },
+          {
+            "id": "ai-process",
+            "text": "How did you use AI, check its work, and explain that process in a case study?"
+          },
+          {
+            "id": "user-testing",
+            "text": "Did people test the app, and what changed because of their feedback?"
+          },
+          {
+            "id": "figma",
+            "text": "Was Figma used, and what evidence can you show?"
+          },
+          {
+            "id": "outcomes",
+            "text": "Are there documented outcomes or lessons you can support?"
+          }
+        ]
+      },
+      {
+        "id": "contrast-check",
+        "name": "Contrast Check",
+        "summary": "A design utility that checks text and background colors against WCAG contrast thresholds, accepts colors, screenshots and image URLs, previews the result, and saves checks.",
+        "evidence": [
+          {
+            "id": "accessibility-tool",
+            "text": "The app calculates contrast ratios and WCAG AA/AAA results with a live color preview.",
+            "source": "PS2 README, Use the main features."
+          },
+          {
+            "id": "multiple-inputs",
+            "text": "The user chose screenshot and image URL inputs so designers could start from existing designs.",
+            "source": "PS2 reflection, design decision that worked well. The user approved this documented summary while broader contribution details remain open."
+          },
+          {
+            "id": "software-checks",
+            "text": "Automated tests cover contrast calculations and persistence. This evidence describes software checks.",
+            "source": "PS2 README, Tests. User research remains unconfirmed."
+          }
+        ],
+        "questions": [
+          {
+            "id": "personal-contribution",
+            "text": "Which interface and design-process contributions did you personally lead?"
+          },
+          {
+            "id": "user-testing",
+            "text": "Did you test with designers, and what did you learn or change?"
+          },
+          {
+            "id": "figma",
+            "text": "Was Figma used, and what evidence can you show?"
+          },
+          {
+            "id": "ai-process",
+            "text": "How was AI used in the design process, and is it documented in the portfolio?"
+          },
+          {
+            "id": "outcomes",
+            "text": "Are there documented outcomes or lessons you can support?"
+          }
+        ]
+      }
+    ]
+  },
+  "project_order": [
+    {
+      "project_id": "motion-kitchen",
+      "rank": 1,
+      "reason": "Working interaction prototypes and documented AI-assisted development are relevant to DoorDash’s prototyping expectations. Your precise contribution and an AI case-study narrative need confirmation."
+    },
+    {
+      "project_id": "contrast-check",
+      "rank": 2,
+      "reason": "The accessibility tool and your documented choice of screenshot and URL inputs provide evidence of a user-centered product decision. Broader ownership and user testing remain open."
+    }
+  ],
+  "mappings": [
+    {
+      "requirement_index": 0,
+      "requirement": "Bachelor’s or master’s degree in design or a technology-related field by summer 2027",
+      "status": "gap",
+      "evidence": [],
+      "explanation": "Project summaries do not establish the degree or graduation date required by the job. Check your personal eligibility separately."
+    },
+    {
+      "requirement_index": 1,
+      "requirement": "Availability to start in 2027",
+      "status": "gap",
+      "evidence": [],
+      "explanation": "The project summaries do not establish availability to start in 2027. Confirm timing with the employer and your own schedule."
+    },
+    {
+      "requirement_index": 2,
+      "requirement": "Portfolio demonstrating design fundamentals and an AI case study",
+      "status": "partial",
+      "evidence": [
+        {
+          "project_id": "motion-kitchen",
+          "evidence_id": "interactive-prototypes"
+        },
+        {
+          "project_id": "motion-kitchen",
+          "evidence_id": "ai-assisted-development"
+        },
+        {
+          "project_id": "contrast-check",
+          "evidence_id": "multiple-inputs"
+        },
+        {
+          "project_id": "contrast-check",
+          "evidence_id": "accessibility-tool"
+        }
+      ],
+      "explanation": "The projects demonstrate functioning UI interactions and an accessibility-oriented design decision. AI-assisted development is documented, but a portfolio case study showing AI in the design process or an AI-powered experience is not established. Confirm personal contribution and show the actual case study."
+    },
+    {
+      "requirement_index": 3,
+      "requirement": "Prototyping with Figma and AI tools",
+      "status": "partial",
+      "evidence": [
+        {
+          "project_id": "motion-kitchen",
+          "evidence_id": "interactive-prototypes"
+        },
+        {
+          "project_id": "motion-kitchen",
+          "evidence_id": "ai-assisted-development"
+        }
+      ],
+      "explanation": "Motion Kitchen provides working prototypes and documented AI assistance. Figma use and how you personally used and verified AI remain unconfirmed."
+    }
+  ],
+  "preparation_questions": [
+    "What design decisions and iterations did you personally lead in Motion Kitchen?",
+    "How did you use AI, verify its outputs, and document that process as a portfolio case study?",
+    "Which interface and process contributions did you personally lead in Contrast Check?",
+    "Was Figma used in either project, and can you provide supporting artifacts?",
+    "Did people test either project, and what changed from their feedback? Keep this distinct from automated software tests.",
+    "What outcomes or lessons can you support with evidence?",
+    "Confirm the degree requirement, summer 2027 timing, and current job availability separately."
+  ]
+}
