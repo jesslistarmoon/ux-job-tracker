@@ -28,4 +28,4 @@ What’s new in Round 2 is that I can now compare my portfolio projects against 
 
 ### Why next (my own words)
 
-What’s new in Round 2 is that I can now compare my portfolio projects against a specific job and see which ones are most useful to emphasize. Instead of just knowing that a project is relevant, I can see what requirement it supports, where the evidence is only partial, and what gaps I still need to prepare for before applying. I also get more concrete questions to answer about my own contribution, tools, testing, and outcomes, which makes the match feel more actionable.
+This feature was worth doing next because once I knew which job I wanted to prioritize, I still needed help figuring out how to actually prepare for it. The portfolio match showed me which project to lead with, what each project already proved against the job requirements, and where I still had gaps to fill in, like explaining my specific contribution, Figma use, or AI process. That made the shortlist more useful because it turned “this job is a good fit” into a more concrete plan for how I would present myself for it.
