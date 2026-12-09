@@ -53,3 +53,7 @@ The output provides evidence and preparation prompts for the user's review. The 
 Use the saved DoorDash review and the two user-approved summaries. Show which project best illustrates each requirement and keep all listed uncertainties. Test missing inputs, malformed portfolio data, duplicate project or evidence IDs, references to unknown or pending evidence, missing requirement mappings, changed inputs, invalid names, duplicate output, and an all-gaps result. Check the normal CLI load and save entry points and the diagram.
 
 The user's approval of the proposed matching design precedes its implementation plan. The plan and implementation will be separate commits after the named base, as required for a round.
+
+## Implementation entry points
+
+The PROGRAM load and save steps use portfolio_match.py with load and save subcommands. The AI AGENT follows skills/match-portfolio/SKILL.md. The initial source is portfolios/course-projects.json and the demonstration job is examples/doordash/output-revised.json. The program reuses shortlist.py file readers and the original save-record.py validators and atomic publication.

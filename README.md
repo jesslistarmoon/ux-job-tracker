@@ -83,3 +83,29 @@ The saved result is `shortlists/my-shortlist.json`. Its source references includ
 The loader selects the exact version you specify for every captured posting. It reports any missing or invalid review and saves the batch only after the full result passes validation. Jobs already marked ineligible or skipped go in the exclusions. Your preference ranking and application choices remain human decisions.
 
 Run the feature's regression checks with `python3 -m unittest discover -p test_shortlist.py`.
+
+## Match portfolio projects to a job
+
+The portfolio matching feature compares documented project evidence with one saved job. The included demonstration portfolio is `portfolios/course-projects.json`, containing Motion Kitchen and Contrast Check. Each project has a summary, evidence items with stable IDs and source descriptions, and questions that still need your confirmation.
+
+Load the saved DoorDash review and portfolio from the repository root.
+
+```sh
+python3 portfolio_match.py load doordash
+```
+
+Ask the agent to follow `skills/match-portfolio/SKILL.md` with that packet. It will suggest which project to emphasize first and map every required qualification to evidence. Each mapping is supported, partial, or a gap. It keeps questions about your personal contribution, Figma experience, AI process, user testing, and outcomes visible.
+
+Review the proposed result and approve or correct it. Then pass the full JSON through standard input.
+
+```sh
+python3 portfolio_match.py save doordash-demo doordash < /path/to/approved-match.json
+```
+
+The result is saved at `matches/doordash-demo.json`. Choose a new name for another run. Add `--version output.json` to use the original saved review, or `--portfolio other-projects.json` to select another file in `portfolios/`. Both load and save must use the same selections. If an input changes during review, reload and review the new packet.
+
+The result preserves the packet and adds three fields. `project_order` lists every project with project_id, rank and reason. `mappings` covers every job.required item with requirement_index (zero-based), exact requirement text, status, evidence references containing project_id and evidence_id, and an explanation. `preparation_questions` is a list of questions for you. Only IDs in a project's documented evidence can support a mapping. Items in questions remain open. Evidence judgments come from the agent and your review; the program checks structure, complete coverage, valid references, and the unchanged input snapshot.
+
+The loader reads the chosen input and review from `examples/` and one portfolio JSON from `portfolios/`. The agent receives the packet in chat. The save command writes one complete file under `matches/`. Its atomic publication prevents concurrent saves with the same name from replacing a result.
+
+Run both rounds' regression checks with `python3 -m unittest discover`.

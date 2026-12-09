@@ -1,0 +1,62 @@
+{
+  "projects": [
+    {
+      "id": "motion-kitchen",
+      "name": "Motion Kitchen",
+      "summary": "An interactive motion playground for buttons, toasts, and drawers, with configurable motion, comparisons, saved recipes, sharing, and sign-in.",
+      "evidence": [
+        {
+          "id": "interactive-prototypes",
+          "text": "The working app lets users tune Speed, Bounce, and Weight and replay button, toast, and drawer interactions.",
+          "source": "PS3 README, What Motion Kitchen does. Copied behavior confirmed by the user for this summary."
+        },
+        {
+          "id": "saved-recipes",
+          "text": "The app supports sign-in and persistent saved and shared motion recipes.",
+          "source": "PS3 README, Implementation status and What Motion Kitchen does."
+        },
+        {
+          "id": "ai-assisted-development",
+          "text": "The course project was developed with AI assistance. The user's precise use of AI and verification remain unconfirmed.",
+          "source": "Course development record and user-approved summary. This fact does not establish a portfolio case study about AI."
+        }
+      ],
+      "questions": [
+        {"id": "personal-contribution", "text": "Which design decisions, iterations, and implementation contributions did you personally lead?"},
+        {"id": "ai-process", "text": "How did you use AI, check its work, and explain that process in a case study?"},
+        {"id": "user-testing", "text": "Did people test the app, and what changed because of their feedback?"},
+        {"id": "figma", "text": "Was Figma used, and what evidence can you show?"},
+        {"id": "outcomes", "text": "Are there documented outcomes or lessons you can support?"}
+      ]
+    },
+    {
+      "id": "contrast-check",
+      "name": "Contrast Check",
+      "summary": "A design utility that checks text and background colors against WCAG contrast thresholds, accepts colors, screenshots and image URLs, previews the result, and saves checks.",
+      "evidence": [
+        {
+          "id": "accessibility-tool",
+          "text": "The app calculates contrast ratios and WCAG AA/AAA results with a live color preview.",
+          "source": "PS2 README, Use the main features."
+        },
+        {
+          "id": "multiple-inputs",
+          "text": "The user chose screenshot and image URL inputs so designers could start from existing designs.",
+          "source": "PS2 reflection, design decision that worked well. The user approved this documented summary while broader contribution details remain open."
+        },
+        {
+          "id": "software-checks",
+          "text": "Automated tests cover contrast calculations and persistence. This evidence describes software checks.",
+          "source": "PS2 README, Tests. User research remains unconfirmed."
+        }
+      ],
+      "questions": [
+        {"id": "personal-contribution", "text": "Which interface and design-process contributions did you personally lead?"},
+        {"id": "user-testing", "text": "Did you test with designers, and what did you learn or change?"},
+        {"id": "figma", "text": "Was Figma used, and what evidence can you show?"},
+        {"id": "ai-process", "text": "How was AI used in the design process, and is it documented in the portfolio?"},
+        {"id": "outcomes", "text": "Are there documented outcomes or lessons you can support?"}
+      ]
+    }
+  ]
+}

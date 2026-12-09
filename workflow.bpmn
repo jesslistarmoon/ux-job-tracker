@@ -288,7 +288,8 @@
       <bpmn:incoming>to_portfolio_select</bpmn:incoming>
       <bpmn:outgoing>to_portfolio_load</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:scriptTask id="portfolio_load" name="Load job and portfolio evidence">
+    <bpmn:scriptTask id="portfolio_load" name="Load job and portfolio evidence&#10;portfolio_match.py">
+      <bpmn:documentation>portfolio_match.py</bpmn:documentation>
       <bpmn:incoming>to_portfolio_load</bpmn:incoming>
       <bpmn:outgoing>to_portfolio_loaded</bpmn:outgoing>
       <bpmn:property id="portfolio_load_portfolio_examples_input" name="__targetRef_placeholder" />
@@ -310,7 +311,8 @@
       <bpmn:outgoing>to_portfolio_compare</bpmn:outgoing>
       <bpmn:outgoing>to_portfolio_load_failed</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="portfolio_compare" name="Match projects and identify gaps">
+    <bpmn:serviceTask id="portfolio_compare" name="Match projects and identify gaps&#10;match-portfolio.md">
+      <bpmn:documentation>skills/match-portfolio/SKILL.md</bpmn:documentation>
       <bpmn:incoming>to_portfolio_compare</bpmn:incoming>
       <bpmn:outgoing>to_portfolio_review</bpmn:outgoing>
       <bpmn:property id="portfolio_compare_portfolio_packet_input" name="__targetRef_placeholder" />
@@ -334,7 +336,8 @@
         <bpmn:targetRef>portfolio_approved</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
     </bpmn:userTask>
-    <bpmn:scriptTask id="portfolio_save" name="Validate and save match">
+    <bpmn:scriptTask id="portfolio_save" name="Validate and save match&#10;portfolio_match.py">
+      <bpmn:documentation>portfolio_match.py</bpmn:documentation>
       <bpmn:incoming>to_portfolio_save</bpmn:incoming>
       <bpmn:outgoing>to_portfolio_saved_check</bpmn:outgoing>
       <bpmn:property id="portfolio_save_portfolio_approved_input" name="__targetRef_placeholder" />
