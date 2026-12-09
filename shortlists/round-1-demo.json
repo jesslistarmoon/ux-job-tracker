@@ -1,0 +1,603 @@
+{
+  "review_version": "output-revised.json",
+  "criteria_sha256": "a800b2e8c1ad3d78aee9b30de87e67f4662d1da50c64e44f69e93200124bfc81",
+  "postings": [
+    {
+      "id": "aclu",
+      "source_file": "examples/aclu/output-revised.json",
+      "source_sha256": "c7dc70db4f5ff89faa0af277469328f9ccbbd2944d14f1dc790e7302a671d20e",
+      "review": {
+        "source_url": "https://job-boards.greenhouse.io/acluinternships/jobs/8919915002",
+        "employer": "ACLU",
+        "role": "Spring 2027 Graduate Intern, Product Design",
+        "assessment": {
+          "fit": "weak",
+          "reason": "New York or remote and accessible product design fit, but this is a January graduate internship and the target is a summer start.",
+          "evidence": "The posting offers January 11 or January 25 start dates and describes accessible digital design work.",
+          "uncertainties": [
+            "Confirm what the employer accepts as equivalent experience if a spring start becomes feasible"
+          ],
+          "eligibility": "uncertain",
+          "eligibility_reason": "Graduate enrollment or equivalent education or experience is required. The capture does not establish equivalence."
+        },
+        "deadline": "not stated",
+        "dates": [
+          "Start: Jan. 11th or Jan. 25th, 2027",
+          "Duration: 10 weeks full-time or 12 weeks part-time"
+        ],
+        "required": [
+          "Graduate enrollment or equivalent education/experience",
+          "Based in the US throughout",
+          "Relevant product design portfolio",
+          "Accessibility, interaction design, and Figma design/documentation skills"
+        ],
+        "preferred": [
+          "Figma prototyping"
+        ],
+        "application_materials": {
+          "application": [
+            {
+              "item": "Résumé",
+              "requirement": "required"
+            },
+            {
+              "item": "Cover letter with availability",
+              "requirement": "required"
+            },
+            {
+              "item": "Digital product design portfolio",
+              "requirement": "required"
+            }
+          ],
+          "interview": [],
+          "unspecified": []
+        },
+        "how_to_apply": "Submit the employer form and write your own materials as instructed.",
+        "status": "maybe"
+      }
+    },
+    {
+      "id": "anduril",
+      "source_file": "examples/anduril/output-revised.json",
+      "source_sha256": "324742397d9fefcb2b636e4a3bbadfc33ad2f19abb8faadbd86298dbc6a7ce09",
+      "review": {
+        "source_url": "https://job-boards.greenhouse.io/andurilindustries/jobs/5265097007",
+        "employer": "Anduril Industries",
+        "role": "2027 Product Designer Intern",
+        "assessment": {
+          "fit": "uncertain",
+          "reason": "Complex product workflows and summer timing fit, but this is an in-person Costa Mesa internship.",
+          "evidence": "The posting requires at least one term of study after the internship and U.S. Person eligibility.",
+          "uncertainties": [
+            "The stated December 2026 graduation conflicts with returning to school unless further study is planned",
+            "Verify the separate employer eligibility condition if pursuing"
+          ],
+          "eligibility": "ineligible",
+          "eligibility_reason": "The posting requires a return to school for at least one term after the summer 2027 internship, which conflicts with the stated December 2026 graduation."
+        },
+        "deadline": "not stated",
+        "dates": [
+          "Internship: 12 weeks in summer 2027"
+        ],
+        "required": [
+          "Current bachelor’s or master’s in design or a related field",
+          "Return to school for at least one term afterward",
+          "U.S. Person requirement; clearance eligibility may be required",
+          "Available for 12 weeks in person"
+        ],
+        "preferred": [
+          "Figma",
+          "3D visualization",
+          "Initiative and ownership"
+        ],
+        "application_materials": {
+          "application": [],
+          "interview": [],
+          "unspecified": []
+        },
+        "how_to_apply": "Submit the form on the employer posting.",
+        "status": "maybe"
+      }
+    },
+    {
+      "id": "doordash",
+      "source_file": "examples/doordash/output-revised.json",
+      "source_sha256": "da7d2433bbfcfff1c1a9437e45fd80765063ced844081f98a985617615954ee4",
+      "review": {
+        "source_url": "https://job-boards.greenhouse.io/doordashusa/jobs/8188161",
+        "employer": "DoorDash",
+        "role": "Product Design, Entry-Level (2027 start)",
+        "assessment": {
+          "fit": "strong",
+          "reason": "Full-time new-grad product design in New York or San Francisco fits. The posting gives a 2027 start and lists merchant work as a possible team assignment.",
+          "evidence": "The role involves prototyping, user testing, and shipping features. Merchant work is one possible team placement.",
+          "uncertainties": [
+            "Confirm a summer 2027 start, since the posting only specifies 2027",
+            "Check whether your portfolio meets the AI case-study requirement",
+            "Team placement and B2B exposure are unspecified"
+          ],
+          "eligibility": "uncertain",
+          "eligibility_reason": "December 2026 fits the stated graduation cutoff. The required degree field, 2027 availability and AI-related portfolio case study need confirmation."
+        },
+        "deadline": "Applications for this position are accepted on an ongoing basis",
+        "dates": [
+          "Graduate by summer 2027",
+          "Start full-time in 2027"
+        ],
+        "required": [
+          "Bachelor’s or master’s degree in design or a technology-related field by summer 2027",
+          "Availability to start in 2027",
+          "Portfolio demonstrating design fundamentals and an AI case study",
+          "Prototyping with Figma and AI tools"
+        ],
+        "preferred": [],
+        "application_materials": {
+          "application": [],
+          "interview": [],
+          "unspecified": [
+            {
+              "item": "Portfolio with an AI-related case study",
+              "requirement": "required"
+            }
+          ]
+        },
+        "how_to_apply": "Use the form on the DoorDash posting.",
+        "status": "maybe"
+      }
+    },
+    {
+      "id": "figma",
+      "source_file": "examples/figma/output-revised.json",
+      "source_sha256": "dd6709d9c4499c7b1e6fed476727bb74f00ebae8f35b77657a87dfe7e66bc206",
+      "review": {
+        "source_url": "https://job-boards.greenhouse.io/figma/jobs/6180005004",
+        "employer": "Figma",
+        "role": "Product Design Intern (2027)",
+        "assessment": {
+          "fit": "strong",
+          "reason": "The New York or San Francisco summer role includes owning features and designing complex collaborative software, though it is an internship.",
+          "evidence": "The role includes owning feature design and building prototypes. The form asks about graduation date, but the capture does not specify a returning-student rule.",
+          "uncertainties": [
+            "Confirm eligibility after December 2026 graduation",
+            "Check the portfolio and prototyping expectations"
+          ],
+          "eligibility": "uncertain",
+          "eligibility_reason": "The form asks about graduation and US work authorization. The capture gives no cutoff or returning-student rule, so confirm eligibility after graduation."
+        },
+        "deadline": "not stated",
+        "dates": [
+          "Internship term: summer 2027"
+        ],
+        "required": [
+          "Baseline visual or interaction design",
+          "Experience shipping projects",
+          "Ability to prototype and express ideas in code"
+        ],
+        "preferred": [
+          "Design tools and systems",
+          "Information architecture"
+        ],
+        "application_materials": {
+          "application": [
+            {
+              "item": "Résumé",
+              "requirement": "required"
+            },
+            {
+              "item": "LinkedIn profile",
+              "requirement": "required"
+            },
+            {
+              "item": "Portfolio link and access instructions",
+              "requirement": "required"
+            },
+            {
+              "item": "Brief motivation response",
+              "requirement": "required"
+            }
+          ],
+          "interview": [],
+          "unspecified": []
+        },
+        "how_to_apply": "Submit the form on the Figma listing and check its application limits.",
+        "status": "maybe"
+      }
+    },
+    {
+      "id": "graphcore",
+      "source_file": "examples/graphcore/output-revised.json",
+      "source_sha256": "a66fa73e1fa36d6e491c7c0a3a41a2065b6058215c79513164a62adc00ceac18",
+      "review": {
+        "source_url": "https://job-boards.greenhouse.io/graphcore-early-careers/jobs/8902294002",
+        "employer": "Graphcore",
+        "role": "UX Design Summer Intern 2027",
+        "assessment": {
+          "fit": "uncertain",
+          "reason": "Summer UX design for complex developer tools fits the work and timing preferences. The role is a Bristol internship.",
+          "evidence": "The posting describes a June 2027 start and requires UK work authorization without sponsorship.",
+          "uncertainties": [
+            "Confirm when the student requirement is assessed",
+            "Confirm UK work eligibility and the exact deadline time if pursuing"
+          ],
+          "eligibility": "uncertain",
+          "eligibility_reason": "The employer asks for current study and UK work authorization without sponsorship. The enrollment checkpoint and work authorization are unconfirmed."
+        },
+        "deadline": "Midnight, 29th November 2026; may close earlier",
+        "dates": [
+          "Internship start: June 2027; 12 weeks"
+        ],
+        "required": [
+          "Current study in a related field",
+          "Basic Figma or Adobe XD",
+          "Design portfolio",
+          "Existing UK work authorization throughout internship without sponsorship"
+        ],
+        "preferred": [
+          "Technical products",
+          "User research",
+          "Agile experience"
+        ],
+        "application_materials": {
+          "application": [
+            {
+              "item": "CV",
+              "requirement": "required"
+            },
+            {
+              "item": "Cover letter",
+              "requirement": "required"
+            },
+            {
+              "item": "Application questions",
+              "requirement": "required"
+            }
+          ],
+          "interview": [],
+          "unspecified": [
+            {
+              "item": "Coursework or personal-project portfolio as PDF or link",
+              "requirement": "required"
+            }
+          ]
+        },
+        "how_to_apply": "Use the online posting form.",
+        "status": "maybe"
+      }
+    },
+    {
+      "id": "nyt",
+      "source_file": "examples/nyt/output-revised.json",
+      "source_sha256": "db169cda383b41438c34578c3c65f4a19ae296cad7e16881312140cec250c8d3",
+      "review": {
+        "source_url": "https://job-boards.greenhouse.io/thenewyorktimes/jobs/4748241005",
+        "employer": "The New York Times",
+        "role": "Product Design Intern",
+        "assessment": {
+          "fit": "uncertain",
+          "reason": "Hybrid New York and a June start fit. The work is consumer product design and the role is an internship.",
+          "evidence": "The posting describes mobile and web product design, user insights, and implementation reviews.",
+          "uncertainties": [
+            "Confirm whether December 2026 graduates are eligible",
+            "Check that the portfolio shows process as well as finished work"
+          ],
+          "eligibility": "uncertain",
+          "eligibility_reason": "A process and finished-work portfolio is a basic qualification. The capture does not specify enrollment timing or establish that the portfolio meets the requirement."
+        },
+        "deadline": "not stated",
+        "dates": [
+          "Internship starts June 7, 2027; ten weeks, 35 hours per week"
+        ],
+        "required": [
+          "Portfolio showing process and finished work"
+        ],
+        "preferred": [
+          "Visual or interaction design",
+          "Familiarity with high-fidelity mockups or interactive prototypes"
+        ],
+        "application_materials": {
+          "application": [
+            {
+              "item": "Résumé",
+              "requirement": "required"
+            },
+            {
+              "item": "Cover letter",
+              "requirement": "optional"
+            },
+            {
+              "item": "Portfolio link in the form",
+              "requirement": "optional"
+            }
+          ],
+          "interview": [],
+          "unspecified": []
+        },
+        "how_to_apply": "Submit the employer form. Prepare your own substantive application and interview material.",
+        "status": "maybe"
+      }
+    },
+    {
+      "id": "pilot",
+      "source_file": "examples/pilot/output-revised.json",
+      "source_sha256": "ad8d19b9533bed271f820fedb10f67dead3703cbc0c8c792a332564fddbf1a5e",
+      "review": {
+        "source_url": "https://jobs.smartrecruiters.com/PilotCompany/744000148576109-program-intern-product-design",
+        "employer": "Pilot Company",
+        "role": "Program Intern, Product Design",
+        "assessment": {
+          "fit": "weak",
+          "reason": "The role starts in June and includes hands-on digital product design, but it is an in-person Knoxville internship.",
+          "evidence": "The posting describes mobile and web UX, current undergraduate study, and Adobe tool experience.",
+          "uncertainties": [
+            "Confirm when undergraduate enrollment is checked",
+            "Consider whether Knoxville and the Adobe requirements fit"
+          ],
+          "eligibility": "uncertain",
+          "eligibility_reason": "The posting asks for current undergraduate study and Adobe experience. The enrollment checkpoint and tool experience need checking."
+        },
+        "deadline": "not stated",
+        "dates": [
+          "Internship: June 7 – August 13, 2027"
+        ],
+        "required": [
+          "Current undergraduate degree in a related field",
+          "Figma proficiency",
+          "Photoshop and Illustrator experience",
+          "Design portfolio"
+        ],
+        "preferred": [
+          "Motion design experience"
+        ],
+        "application_materials": {
+          "application": [],
+          "interview": [],
+          "unspecified": [
+            {
+              "item": "Portfolio or shareable PDF",
+              "requirement": "required"
+            }
+          ]
+        },
+        "how_to_apply": "Apply through SmartRecruiters. The employer describes a recruiter screen and a one-hour team interview.",
+        "status": "maybe"
+      }
+    },
+    {
+      "id": "pinterest",
+      "source_file": "examples/pinterest/output-revised.json",
+      "source_sha256": "72f36c69f9aaa3a6acbc5e1f9b743da79da256f78a807d17da8b2c8e08ea03c2",
+      "review": {
+        "source_url": "https://www.pinterestcareers.com/jobs/8350814/product-design-intern-usa/",
+        "employer": "Pinterest",
+        "role": "Product Design Intern (USA)",
+        "assessment": {
+          "fit": "uncertain",
+          "reason": "Summer timing and San Francisco or approved remote work fit, but this is a consumer design internship.",
+          "evidence": "The posting asks for current study toward a bachelor’s degree and lists two summer internship windows.",
+          "uncertainties": [
+            "Confirm whether December 2026 graduates qualify and when enrollment is checked",
+            "Verify work authorization and the assigned work arrangement"
+          ],
+          "eligibility": "uncertain",
+          "eligibility_reason": "The posting requires current enrollment toward a bachelor’s degree and US work authorization without sponsorship. It is unclear when enrollment is checked."
+        },
+        "deadline": "not stated",
+        "dates": [
+          "Internship option 1: May 24, 2027 - August 13, 2027",
+          "Internship option 2: June 21, 2027 - September 10, 2027",
+          "Degree by 2028"
+        ],
+        "required": [
+          "Current enrollment toward a related bachelor’s degree",
+          "Bachelor’s or master’s degree by 2028",
+          "Relevant academic, internship, or leadership experience",
+          "Familiarity with AI tools",
+          "US-based and authorized for full-time work; no sponsorship"
+        ],
+        "preferred": [],
+        "application_materials": {
+          "application": [],
+          "interview": [],
+          "unspecified": []
+        },
+        "how_to_apply": "Use the Pinterest Careers form. Confirm work arrangement during hiring.",
+        "status": "maybe"
+      }
+    },
+    {
+      "id": "servicenow",
+      "source_file": "examples/servicenow/output-revised.json",
+      "source_sha256": "91e82f9a5cb976cff64ffb1bbf1828892ff660a2c5f9e58bff2c446108686f70",
+      "review": {
+        "source_url": "https://jobs.smartrecruiters.com/ServiceNow/744000157919529-experience-team-ux-research-internships-summer-2027",
+        "employer": "ServiceNow",
+        "role": "Experience Team – UX Research Internships – Summer 2027",
+        "assessment": {
+          "fit": "uncertain",
+          "reason": "The enterprise software domain and summer term fit, but this is a UX research internship rather than a product design role.",
+          "evidence": "The posting asks for a current related master’s student graduating May 2028 or later.",
+          "uncertainties": [
+            "The stated December 2026 graduation does not match unless you are in a separate qualifying program"
+          ],
+          "eligibility": "ineligible",
+          "eligibility_reason": "The posting requires a current related master’s student graduating May 2028 or later, which conflicts with the stated December 2026 graduation."
+        },
+        "deadline": "not stated",
+        "dates": [
+          "Graduation: May 2028 or later",
+          "Internship: 12 weeks full-time in summer 2027"
+        ],
+        "required": [
+          "Pursuing a relevant master’s degree",
+          "Graduation May 2028 or later",
+          "Available full-time for 12 weeks",
+          "Qualitative and mixed-methods research, usability methods, and experience using or assessing AI"
+        ],
+        "preferred": [],
+        "application_materials": {
+          "application": [],
+          "interview": [
+            {
+              "item": "Work portfolio",
+              "requirement": "required"
+            }
+          ],
+          "unspecified": []
+        },
+        "how_to_apply": "Apply through the ServiceNow SmartRecruiters listing.",
+        "status": "maybe"
+      }
+    },
+    {
+      "id": "tmobile",
+      "source_file": "examples/tmobile/output-revised.json",
+      "source_sha256": "37dd18871eaacded52844478b955e11eb7557982e4182cccbfb9732898df92b3",
+      "review": {
+        "source_url": "https://careers.t-mobile.com/summer-2027-ux-design-internship/job/48A706F1B21DE5EE1B4EB10765328207",
+        "employer": "T-Mobile",
+        "role": "Summer 2027 UX Design Internship",
+        "assessment": {
+          "fit": "strong",
+          "reason": "The New York summer internship offers enterprise advertising software design, with complex workflows, research, and prototyping.",
+          "evidence": "The team designs enterprise advertising software. Minimum qualifications include at least one degree course remaining after the internship.",
+          "uncertainties": [
+            "The stated December 2026 graduation conflicts with the remaining-course rule unless you are pursuing another eligible degree"
+          ],
+          "eligibility": "ineligible",
+          "eligibility_reason": "The posting requires a degree course remaining after the internship, which conflicts with the stated December 2026 graduation."
+        },
+        "deadline": "not stated",
+        "dates": [
+          "Posted 2026-11-04",
+          "Internship: 11 weeks in summer 2027"
+        ],
+        "required": [
+          "Age 18+",
+          "US work authorization now and in the future",
+          "At least one course left after internship",
+          "Eligible as external applicant",
+          "UX fundamentals and work samples"
+        ],
+        "preferred": [
+          "Complex workflow design",
+          "Design systems",
+          "Accessibility",
+          "AI tools",
+          "Hands-on design experience"
+        ],
+        "application_materials": {
+          "application": [],
+          "interview": [],
+          "unspecified": [
+            {
+              "item": "Process portfolio or work samples",
+              "requirement": "required"
+            }
+          ]
+        },
+        "how_to_apply": "Follow Apply Now to the T-Mobile Workday form.",
+        "status": "maybe"
+      }
+    }
+  ],
+  "ranked": [
+    {
+      "id": "doordash",
+      "rank": 1,
+      "reasons": [
+        "The only full-time new-grad product design role in this batch, in New York or San Francisco.",
+        "Merchant work could use your B2B experience, although team assignment is unspecified."
+      ],
+      "checks": [
+        "Confirm summer start and the AI-related portfolio case study requirement.",
+        "Check current availability and degree-field eligibility."
+      ]
+    },
+    {
+      "id": "figma",
+      "rank": 2,
+      "reasons": [
+        "Complex collaborative design software aligns with your enterprise software experience.",
+        "New York or San Francisco and a summer internship match your location and timing preferences."
+      ],
+      "checks": [
+        "Confirm that December 2026 graduates qualify for the internship.",
+        "Verify current availability, work authorization, and prototyping expectations."
+      ]
+    },
+    {
+      "id": "pinterest",
+      "rank": 3,
+      "reasons": [
+        "Summer design work in San Francisco or approved remote locations fits your preferred timing and location.",
+        "The consumer product focus is less directly aligned with B2B SaaS."
+      ],
+      "checks": [
+        "Confirm how current enrollment is assessed after December 2026 graduation.",
+        "Verify current availability, authorization without sponsorship, and work arrangement."
+      ]
+    },
+    {
+      "id": "nyt",
+      "rank": 4,
+      "reasons": [
+        "New York hybrid work and a June start match your location and timing.",
+        "Mobile and web consumer design is less directly aligned with enterprise software than the top two jobs."
+      ],
+      "checks": [
+        "Confirm post-graduation internship eligibility and portfolio requirements.",
+        "Check current availability."
+      ]
+    },
+    {
+      "id": "graphcore",
+      "rank": 5,
+      "reasons": [
+        "Developer-tool UX strongly matches your interest in complex B2B software.",
+        "Bristol is outside your preferred locations."
+      ],
+      "checks": [
+        "The captured November 29, 2026 deadline has passed as of this comparison. Check whether the role is still available.",
+        "Confirm enrollment timing and existing UK work authorization without sponsorship."
+      ]
+    },
+    {
+      "id": "pilot",
+      "rank": 6,
+      "reasons": [
+        "Hands-on digital design and June timing are relevant.",
+        "The in-person Knoxville internship is outside your location preferences."
+      ],
+      "checks": [
+        "Check current undergraduate eligibility after graduation and Adobe experience requirements.",
+        "Confirm current availability and willingness to relocate."
+      ]
+    },
+    {
+      "id": "aclu",
+      "rank": 7,
+      "reasons": [
+        "The accessible digital product work and New York or remote arrangement are relevant.",
+        "January timing is a weaker match for your preferred summer start."
+      ],
+      "checks": [
+        "Confirm graduate-level eligibility through education or equivalent experience.",
+        "Check current availability and whether an earlier start is feasible."
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "id": "anduril",
+      "reason": "The posting requires a return to school for at least one term after the summer 2027 internship, which conflicts with the stated December 2026 graduation."
+    },
+    {
+      "id": "servicenow",
+      "reason": "The posting requires a current related master’s student graduating May 2028 or later, which conflicts with the stated December 2026 graduation."
+    },
+    {
+      "id": "tmobile",
+      "reason": "The posting requires a degree course remaining after the internship, which conflicts with the stated December 2026 graduation."
+    }
+  ]
+}
