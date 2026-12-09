@@ -15,3 +15,17 @@ I can now compare saved job reviews side by side and prioritize which jobs to fo
 ### Why next (my own words)
 
 Choosing where to start mattered most to me. After ten separate reviews, I understood each role, but I still had to weigh the tradeoffs and decide where to spend my application time. The shortlist helped me prioritize based on fit, timing, and eligibility so I could focus my applications and portfolio prep.
+
+## 2. Match portfolio projects to a job
+
+- **Spec:** docs/superpowers/specs/2026-12-09-portfolio-match-design.md
+- **Plan:** docs/superpowers/plans/2026-12-09-portfolio-match-plan.md
+- **Commits:** 4c03b54..2f75d34
+
+### What's new (my own words)
+
+What’s new in Round 2 is that I can now compare my portfolio projects against a specific job and see which ones are most useful to emphasize. Instead of just knowing that a project is relevant, I can see what requirement it supports, where the evidence is only partial, and what gaps I still need to prepare for before applying. I also get more concrete questions to answer about my own contribution, tools, testing, and outcomes, which makes the match feel more actionable.
+
+### Why next (my own words)
+
+What’s new in Round 2 is that I can now compare my portfolio projects against a specific job and see which ones are most useful to emphasize. Instead of just knowing that a project is relevant, I can see what requirement it supports, where the evidence is only partial, and what gaps I still need to prepare for before applying. I also get more concrete questions to answer about my own contribution, tools, testing, and outcomes, which makes the match feel more actionable.
