@@ -1,0 +1,34 @@
+{
+  "source_url": "https://job-boards.greenhouse.io/acluinternships/jobs/8919915002",
+  "employer": "ACLU",
+  "role": "Spring 2027 Graduate Intern, Product Design",
+  "assessment": {
+    "fit": "weak",
+    "reason": "Remote or New York fits, but this spring graduate internship starts in January and the enrollment or equivalent-experience requirement needs checking.",
+    "evidence": "The posting offers January 11 or January 25 start dates and describes accessible digital design work.",
+    "uncertainties": [
+      "Confirm what the employer accepts as equivalent experience if a spring start becomes feasible"
+    ]
+  },
+  "deadline": "not stated",
+  "dates": [
+    "Start: Jan. 11th or Jan. 25th, 2027",
+    "Duration: 10 weeks full-time or 12 weeks part-time"
+  ],
+  "required": [
+    "Graduate enrollment or equivalent education/experience",
+    "Based in the US throughout",
+    "Relevant product design portfolio",
+    "Accessibility, interaction design, and Figma design/documentation skills"
+  ],
+  "preferred": [
+    "Figma prototyping"
+  ],
+  "application_materials": [
+    "Résumé",
+    "Cover letter with availability",
+    "Digital product design portfolio"
+  ],
+  "how_to_apply": "Submit the employer form and write your own materials as instructed.",
+  "status": "maybe"
+}

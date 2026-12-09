@@ -1,0 +1,41 @@
+{
+  "source_url": "https://job-boards.greenhouse.io/doordashusa/jobs/8188161",
+  "employer": "DoorDash",
+  "role": "Product Design, Entry-Level (2027 start)",
+  "assessment": {
+    "fit": "strong",
+    "reason": "Full-time new-grad product design in New York or San Francisco fits. The posting gives a 2027 start and lists merchant work as a possible team assignment.",
+    "evidence": "The role involves prototyping, user testing, and shipping features. Merchant work is one possible team placement.",
+    "uncertainties": [
+      "Confirm a summer 2027 start, since the posting only specifies 2027",
+      "Check whether your portfolio meets the AI case-study requirement",
+      "Team placement and B2B exposure are unspecified"
+    ],
+    "eligibility": "uncertain",
+    "eligibility_reason": "December 2026 fits the stated graduation cutoff. The required degree field, 2027 availability and AI-related portfolio case study need confirmation."
+  },
+  "deadline": "Applications for this position are accepted on an ongoing basis",
+  "dates": [
+    "Graduate by summer 2027",
+    "Start full-time in 2027"
+  ],
+  "required": [
+    "Bachelor’s or master’s degree in design or a technology-related field by summer 2027",
+    "Availability to start in 2027",
+    "Portfolio demonstrating design fundamentals and an AI case study",
+    "Prototyping with Figma and AI tools"
+  ],
+  "preferred": [],
+  "application_materials": {
+    "application": [],
+    "interview": [],
+    "unspecified": [
+      {
+        "item": "Portfolio with an AI-related case study",
+        "requirement": "required"
+      }
+    ]
+  },
+  "how_to_apply": "Use the form on the DoorDash posting.",
+  "status": "maybe"
+}

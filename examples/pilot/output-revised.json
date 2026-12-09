@@ -1,0 +1,41 @@
+{
+  "source_url": "https://jobs.smartrecruiters.com/PilotCompany/744000148576109-program-intern-product-design",
+  "employer": "Pilot Company",
+  "role": "Program Intern, Product Design",
+  "assessment": {
+    "fit": "weak",
+    "reason": "The role starts in June and includes hands-on digital product design, but it is an in-person Knoxville internship.",
+    "evidence": "The posting describes mobile and web UX, current undergraduate study, and Adobe tool experience.",
+    "uncertainties": [
+      "Confirm when undergraduate enrollment is checked",
+      "Consider whether Knoxville and the Adobe requirements fit"
+    ],
+    "eligibility": "uncertain",
+    "eligibility_reason": "The posting asks for current undergraduate study and Adobe experience. The enrollment checkpoint and tool experience need checking."
+  },
+  "deadline": "not stated",
+  "dates": [
+    "Internship: June 7 – August 13, 2027"
+  ],
+  "required": [
+    "Current undergraduate degree in a related field",
+    "Figma proficiency",
+    "Photoshop and Illustrator experience",
+    "Design portfolio"
+  ],
+  "preferred": [
+    "Motion design experience"
+  ],
+  "application_materials": {
+    "application": [],
+    "interview": [],
+    "unspecified": [
+      {
+        "item": "Portfolio or shareable PDF",
+        "requirement": "required"
+      }
+    ]
+  },
+  "how_to_apply": "Apply through SmartRecruiters. The employer describes a recruiter screen and a one-hour team interview.",
+  "status": "maybe"
+}

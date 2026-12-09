@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="definitions" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.50.1">
+  <bpmn:collaboration id="collaboration">
+    <bpmn:participant id="workflow" name="UX posting tracker" processRef="workflow_process" />
+  </bpmn:collaboration>
+  <bpmn:process id="workflow_process" isExecutable="false">
+    <bpmn:laneSet id="lanes">
+      <bpmn:lane id="lane_human" name="HUMAN operator">
+        <bpmn:flowNodeRef>posting_found</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>capture_posting</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>review_record</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_agent" name="AI AGENT">
+        <bpmn:flowNodeRef>assess_posting</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>extract_details</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_program" name="PROGRAM">
+        <bpmn:flowNodeRef>save_record</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>save_succeeded</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>posting_tracked</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>save_failed</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="posting_found" name="UX posting selected">
+      <bpmn:outgoing>to_capture_posting</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="capture_posting" name="Capture posting">
+      <bpmn:incoming>to_capture_posting</bpmn:incoming>
+      <bpmn:outgoing>to_assess_posting</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="capture_posting_writes_posting_input">
+        <bpmn:targetRef>posting_input</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="assess_posting" name="Assess fit&#10;assess-posting.md">
+      <bpmn:documentation>ps5/skills/assess-posting/SKILL.md</bpmn:documentation>
+      <bpmn:incoming>to_assess_posting</bpmn:incoming>
+      <bpmn:outgoing>to_extract_details</bpmn:outgoing>
+      <bpmn:property id="assess_posting_posting_input_input" name="__targetRef_placeholder" />
+      <bpmn:property id="assess_posting_criteria_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="assess_posting_reads_posting_input">
+        <bpmn:sourceRef>posting_input</bpmn:sourceRef>
+        <bpmn:targetRef>assess_posting_posting_input_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="assess_posting_reads_criteria">
+        <bpmn:sourceRef>criteria</bpmn:sourceRef>
+        <bpmn:targetRef>assess_posting_criteria_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="assess_posting_writes_assessment_draft">
+        <bpmn:targetRef>assessment_draft</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="extract_details" name="Extract logistics&#10;extract-details.md">
+      <bpmn:documentation>ps5/skills/extract-details/SKILL.md</bpmn:documentation>
+      <bpmn:incoming>to_extract_details</bpmn:incoming>
+      <bpmn:outgoing>to_review_record</bpmn:outgoing>
+      <bpmn:property id="extract_details_posting_input_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="extract_details_reads_posting_input">
+        <bpmn:sourceRef>posting_input</bpmn:sourceRef>
+        <bpmn:targetRef>extract_details_posting_input_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="extract_details_writes_logistics_draft">
+        <bpmn:targetRef>logistics_draft</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="review_record" name="Review drafts and choose status">
+      <bpmn:incoming>to_review_record</bpmn:incoming>
+      <bpmn:outgoing>to_save_record</bpmn:outgoing>
+      <bpmn:property id="review_record_posting_for_review_input" name="__targetRef_placeholder" />
+      <bpmn:property id="review_record_assessment_draft_input" name="__targetRef_placeholder" />
+      <bpmn:property id="review_record_logistics_draft_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="review_record_reads_posting_for_review">
+        <bpmn:sourceRef>posting_for_review</bpmn:sourceRef>
+        <bpmn:targetRef>review_record_posting_for_review_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="review_record_reads_assessment_draft">
+        <bpmn:sourceRef>assessment_draft</bpmn:sourceRef>
+        <bpmn:targetRef>review_record_assessment_draft_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="review_record_reads_logistics_draft">
+        <bpmn:sourceRef>logistics_draft</bpmn:sourceRef>
+        <bpmn:targetRef>review_record_logistics_draft_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="review_record_writes_approved_record">
+        <bpmn:targetRef>approved_record</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:scriptTask id="save_record" name="Validate and save record&#10;save-record.py">
+      <bpmn:documentation>ps5/save-record.py</bpmn:documentation>
+      <bpmn:incoming>to_save_record</bpmn:incoming>
+      <bpmn:outgoing>to_save_succeeded</bpmn:outgoing>
+      <bpmn:property id="save_record_approved_record_input" name="__targetRef_placeholder" />
+      <bpmn:property id="save_record_posting_for_review_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="save_record_reads_approved_record">
+        <bpmn:sourceRef>approved_record</bpmn:sourceRef>
+        <bpmn:targetRef>save_record_approved_record_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="save_record_reads_posting_for_review">
+        <bpmn:sourceRef>posting_for_review</bpmn:sourceRef>
+        <bpmn:targetRef>save_record_posting_for_review_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="save_record_writes_posting_result">
+        <bpmn:targetRef>posting_result</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:scriptTask>
+    <bpmn:exclusiveGateway id="save_succeeded" name="Record saved?">
+      <bpmn:incoming>to_save_succeeded</bpmn:incoming>
+      <bpmn:outgoing>to_posting_tracked</bpmn:outgoing>
+      <bpmn:outgoing>to_save_failed</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="posting_tracked" name="Posting tracked">
+      <bpmn:incoming>to_posting_tracked</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="save_failed" name="Save issue reported">
+      <bpmn:incoming>to_save_failed</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="to_capture_posting" sourceRef="posting_found" targetRef="capture_posting" />
+    <bpmn:sequenceFlow id="to_assess_posting" sourceRef="capture_posting" targetRef="assess_posting" />
+    <bpmn:sequenceFlow id="to_extract_details" sourceRef="assess_posting" targetRef="extract_details" />
+    <bpmn:sequenceFlow id="to_review_record" sourceRef="extract_details" targetRef="review_record" />
+    <bpmn:sequenceFlow id="to_save_record" sourceRef="review_record" targetRef="save_record" />
+    <bpmn:sequenceFlow id="to_save_succeeded" sourceRef="save_record" targetRef="save_succeeded" />
+    <bpmn:sequenceFlow id="to_posting_tracked" name="yes" sourceRef="save_succeeded" targetRef="posting_tracked" />
+    <bpmn:sequenceFlow id="to_save_failed" name="no" sourceRef="save_succeeded" targetRef="save_failed" />
+    <bpmn:dataStoreReference id="posting_input" name="Posting input (input.txt)" />
+    <bpmn:dataStoreReference id="posting_for_review" name="Posting input (input.txt)" />
+    <bpmn:dataStoreReference id="posting_result" name="Reviewed result (output*.json)" />
+    <bpmn:dataObject id="assessment_draft_object" />
+    <bpmn:dataObjectReference id="assessment_draft" name="Fit draft (chat)" dataObjectRef="assessment_draft_object" />
+    <bpmn:dataObject id="logistics_draft_object" />
+    <bpmn:dataObjectReference id="logistics_draft" name="Logistics draft (chat)" dataObjectRef="logistics_draft_object" />
+    <bpmn:dataObject id="approved_record_object" />
+    <bpmn:dataObjectReference id="approved_record" name="Approved record (command input)" dataObjectRef="approved_record_object" />
+    <bpmn:dataStoreReference id="criteria" name="Screening criteria (criteria.md)" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="diagram">
+    <bpmndi:BPMNPlane id="plane" bpmnElement="collaboration">
+      <bpmndi:BPMNShape id="workflow_di" bpmnElement="workflow" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1192" height="673" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_program_di" bpmnElement="lane_program" isHorizontal="true">
+        <dc:Bounds x="190" y="500" width="1162" height="253" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_agent_di" bpmnElement="lane_agent" isHorizontal="true">
+        <dc:Bounds x="190" y="290" width="1162" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_human_di" bpmnElement="lane_human" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1162" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="posting_found_di" bpmnElement="posting_found">
+        <dc:Bounds x="240" y="132" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="capture_posting_di" bpmnElement="capture_posting">
+        <dc:Bounds x="326" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="assess_posting_di" bpmnElement="assess_posting">
+        <dc:Bounds x="506" y="320" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="extract_details_di" bpmnElement="extract_details">
+        <dc:Bounds x="656" y="320" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="review_record_di" bpmnElement="review_record">
+        <dc:Bounds x="836" y="110" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="save_record_di" bpmnElement="save_record">
+        <dc:Bounds x="1016" y="530" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="save_succeeded_di" bpmnElement="save_succeeded" isMarkerVisible="true">
+        <dc:Bounds x="1166" y="545" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1091" y="536" width="85" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="posting_tracked_di" bpmnElement="posting_tracked">
+        <dc:Bounds x="1266" y="552" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="save_failed_di" bpmnElement="save_failed">
+        <dc:Bounds x="1266" y="692" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="posting_input_di" bpmnElement="posting_input">
+        <dc:Bounds x="351" y="215" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="posting_for_review_di" bpmnElement="posting_for_review">
+        <dc:Bounds x="861" y="215" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="posting_result_di" bpmnElement="posting_result">
+        <dc:Bounds x="1041" y="635" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="assessment_draft_di" bpmnElement="assessment_draft">
+        <dc:Bounds x="608" y="425" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="logistics_draft_di" bpmnElement="logistics_draft">
+        <dc:Bounds x="688" y="425" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="approved_record_di" bpmnElement="approved_record">
+        <dc:Bounds x="938" y="215" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="criteria_di" bpmnElement="criteria">
+        <dc:Bounds x="515" y="425" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="497" y="475" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="to_capture_posting_di" bpmnElement="to_capture_posting">
+        <di:waypoint x="276" y="150" />
+        <di:waypoint x="326" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_assess_posting_di" bpmnElement="to_assess_posting">
+        <di:waypoint x="426" y="150" />
+        <di:waypoint x="466" y="150" />
+        <di:waypoint x="466" y="360" />
+        <di:waypoint x="506" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_extract_details_di" bpmnElement="to_extract_details">
+        <di:waypoint x="606" y="360" />
+        <di:waypoint x="656" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_review_record_di" bpmnElement="to_review_record">
+        <di:waypoint x="756" y="360" />
+        <di:waypoint x="796" y="360" />
+        <di:waypoint x="796" y="150" />
+        <di:waypoint x="836" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_save_record_di" bpmnElement="to_save_record">
+        <di:waypoint x="936" y="150" />
+        <di:waypoint x="976" y="150" />
+        <di:waypoint x="976" y="570" />
+        <di:waypoint x="1016" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_save_succeeded_di" bpmnElement="to_save_succeeded">
+        <di:waypoint x="1116" y="570" />
+        <di:waypoint x="1166" y="570" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_posting_tracked_di" bpmnElement="to_posting_tracked">
+        <di:waypoint x="1216" y="570" />
+        <di:waypoint x="1266" y="570" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1222" y="552" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="to_save_failed_di" bpmnElement="to_save_failed">
+        <di:waypoint x="1191" y="595" />
+        <di:waypoint x="1191" y="710" />
+        <di:waypoint x="1266" y="710" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1197" y="599" width="14" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="capture_posting_writes_posting_input_di" bpmnElement="capture_posting_writes_posting_input">
+        <di:waypoint x="376" y="190" />
+        <di:waypoint x="376" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="assess_posting_reads_posting_input_di" bpmnElement="assess_posting_reads_posting_input">
+        <di:waypoint x="401" y="240" />
+        <di:waypoint x="506" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="assess_posting_reads_criteria_di" bpmnElement="assess_posting_reads_criteria">
+        <di:waypoint x="544" y="425" />
+        <di:waypoint x="549" y="400" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="assess_posting_writes_assessment_draft_di" bpmnElement="assess_posting_writes_assessment_draft">
+        <di:waypoint x="556" y="400" />
+        <di:waypoint x="608" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="extract_details_reads_posting_input_di" bpmnElement="extract_details_reads_posting_input">
+        <di:waypoint x="401" y="240" />
+        <di:waypoint x="656" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="extract_details_writes_logistics_draft_di" bpmnElement="extract_details_writes_logistics_draft">
+        <di:waypoint x="706" y="400" />
+        <di:waypoint x="706" y="425" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="review_record_reads_posting_for_review_di" bpmnElement="review_record_reads_posting_for_review">
+        <di:waypoint x="886" y="215" />
+        <di:waypoint x="886" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="review_record_reads_assessment_draft_di" bpmnElement="review_record_reads_assessment_draft">
+        <di:waypoint x="644" y="450" />
+        <di:waypoint x="886" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="review_record_reads_logistics_draft_di" bpmnElement="review_record_reads_logistics_draft">
+        <di:waypoint x="706" y="425" />
+        <di:waypoint x="886" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="review_record_writes_approved_record_di" bpmnElement="review_record_writes_approved_record">
+        <di:waypoint x="886" y="190" />
+        <di:waypoint x="938" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_record_reads_approved_record_di" bpmnElement="save_record_reads_approved_record">
+        <di:waypoint x="956" y="265" />
+        <di:waypoint x="1066" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_record_reads_posting_for_review_di" bpmnElement="save_record_reads_posting_for_review">
+        <di:waypoint x="886" y="265" />
+        <di:waypoint x="1066" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_record_writes_posting_result_di" bpmnElement="save_record_writes_posting_result">
+        <di:waypoint x="1066" y="610" />
+        <di:waypoint x="1066" y="635" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

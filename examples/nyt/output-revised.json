@@ -1,0 +1,47 @@
+{
+  "source_url": "https://job-boards.greenhouse.io/thenewyorktimes/jobs/4748241005",
+  "employer": "The New York Times",
+  "role": "Product Design Intern",
+  "assessment": {
+    "fit": "uncertain",
+    "reason": "Hybrid New York and a June start fit. The work is consumer product design and the role is an internship.",
+    "evidence": "The posting describes mobile and web product design, user insights, and implementation reviews.",
+    "uncertainties": [
+      "Confirm whether December 2026 graduates are eligible",
+      "Check that the portfolio shows process as well as finished work"
+    ],
+    "eligibility": "uncertain",
+    "eligibility_reason": "A process and finished-work portfolio is a basic qualification. The capture does not specify enrollment timing or establish that the portfolio meets the requirement."
+  },
+  "deadline": "not stated",
+  "dates": [
+    "Internship starts June 7, 2027; ten weeks, 35 hours per week"
+  ],
+  "required": [
+    "Portfolio showing process and finished work"
+  ],
+  "preferred": [
+    "Visual or interaction design",
+    "Familiarity with high-fidelity mockups or interactive prototypes"
+  ],
+  "application_materials": {
+    "application": [
+      {
+        "item": "Résumé",
+        "requirement": "required"
+      },
+      {
+        "item": "Cover letter",
+        "requirement": "optional"
+      },
+      {
+        "item": "Portfolio link in the form",
+        "requirement": "optional"
+      }
+    ],
+    "interview": [],
+    "unspecified": []
+  },
+  "how_to_apply": "Submit the employer form. Prepare your own substantive application and interview material.",
+  "status": "maybe"
+}

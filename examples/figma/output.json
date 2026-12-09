@@ -1,0 +1,35 @@
+{
+  "source_url": "https://job-boards.greenhouse.io/figma/jobs/6180005004",
+  "employer": "Figma",
+  "role": "Product Design Intern (2027)",
+  "assessment": {
+    "fit": "uncertain",
+    "reason": "The product-design work and both hub cities fit, and Figma makes complex design software. The role is a summer internship.",
+    "evidence": "The role includes owning feature design and building prototypes. The form asks about graduation date, but the capture does not specify a returning-student rule.",
+    "uncertainties": [
+      "Confirm eligibility after December 2026 graduation",
+      "Check the portfolio and prototyping expectations"
+    ]
+  },
+  "deadline": "not stated",
+  "dates": [
+    "Internship term: summer 2027"
+  ],
+  "required": [
+    "Baseline visual or interaction design",
+    "Experience shipping projects",
+    "Ability to prototype and express ideas in code"
+  ],
+  "preferred": [
+    "Design tools and systems",
+    "Information architecture"
+  ],
+  "application_materials": [
+    "Résumé",
+    "LinkedIn profile",
+    "Portfolio and access instructions",
+    "Brief motivation response"
+  ],
+  "how_to_apply": "Submit the form on the Figma listing and check its application limits.",
+  "status": "maybe"
+}
