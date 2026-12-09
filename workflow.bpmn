@@ -160,7 +160,8 @@
       <bpmn:incoming>shortlist_to_choose_batch</bpmn:incoming>
       <bpmn:outgoing>shortlist_to_load_batch</bpmn:outgoing>
     </bpmn:userTask>
-    <bpmn:scriptTask id="load_batch" name="Load and check saved reviews">
+    <bpmn:scriptTask id="load_batch" name="Load and check saved reviews&#10;shortlist.py">
+      <bpmn:documentation>shortlist.py</bpmn:documentation>
       <bpmn:incoming>shortlist_to_load_batch</bpmn:incoming>
       <bpmn:outgoing>shortlist_to_batch_loaded</bpmn:outgoing>
       <bpmn:property id="load_batch_shortlist_examples_input" name="__targetRef_placeholder" />
@@ -177,7 +178,8 @@
       <bpmn:outgoing>shortlist_to_compare_jobs</bpmn:outgoing>
       <bpmn:outgoing>shortlist_to_batch_failed</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="compare_jobs" name="Compare jobs and explain priority">
+    <bpmn:serviceTask id="compare_jobs" name="Compare jobs and explain priority&#10;compare-postings.md">
+      <bpmn:documentation>skills/compare-postings/SKILL.md</bpmn:documentation>
       <bpmn:incoming>shortlist_to_compare_jobs</bpmn:incoming>
       <bpmn:outgoing>shortlist_to_approve_shortlist</bpmn:outgoing>
       <bpmn:property id="compare_jobs_shortlist_batch_input" name="__targetRef_placeholder" />
@@ -206,7 +208,8 @@
         <bpmn:targetRef>shortlist_approved</bpmn:targetRef>
       </bpmn:dataOutputAssociation>
     </bpmn:userTask>
-    <bpmn:scriptTask id="save_shortlist" name="Validate and save shortlist">
+    <bpmn:scriptTask id="save_shortlist" name="Validate and save shortlist&#10;shortlist.py">
+      <bpmn:documentation>shortlist.py</bpmn:documentation>
       <bpmn:incoming>shortlist_to_save_shortlist</bpmn:incoming>
       <bpmn:outgoing>shortlist_to_shortlist_saved_check</bpmn:outgoing>
       <bpmn:property id="save_shortlist_shortlist_approved_input" name="__targetRef_placeholder" />

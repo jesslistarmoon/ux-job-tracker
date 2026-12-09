@@ -61,3 +61,25 @@ From the root of a fresh clone on macOS or Linux, use Python 3. No packages are 
 | Reviewed output | `examples/<id>/output.json` or `output-<revision>.json` in the same folder | Only the save program creates it. I read it and commit the input and output together. |
 
 Each posting has its own folder. When two saves target the same output filename, only the first complete record becomes the output. The workflow starts when I choose a posting and can use a saved input after the laptop restarts.
+
+## Compare jobs and build a shortlist
+
+To compare the revised reviews, run this from the repository root.
+
+```sh
+python3 shortlist.py load --version output-revised.json
+```
+
+Ask the agent to follow `skills/compare-postings/SKILL.md` using that batch and `criteria.md`. It will propose an order, explain the tradeoffs, and list any eligibility checks. Review the suggestions and ask for corrections before approving. Each posting appears once in the ranking or the exclusions.
+
+After you approve, have the agent preserve the loaded batch fields and add `ranked` and `excluded` arrays. A ranked item has `id`, an integer `rank`, a nonempty list of `reasons`, and a list of `checks`. An excluded item has `id` and a `reason`. For example, a ranked entry can be `{"id":"doordash","rank":1,"reasons":["Full-time new-grad design in a preferred city"],"checks":["Confirm summer start"]}`. Pass the complete approved JSON through standard input.
+
+```sh
+python3 shortlist.py save my-shortlist --version output-revised.json < /path/to/approved-shortlist.json
+```
+
+The saved result is `shortlists/my-shortlist.json`. Its source references include the exact review file and a content hash. If a review or your criteria changed, reload and review the comparison again. If the batch name already exists, use another name for a new run. To compare the original reviews, use `--version output.json` for both commands. Missing eligibility in older reviews is treated as uncertain.
+
+The loader selects the exact version you specify for every captured posting. It reports any missing or invalid review and saves the batch only after the full result passes validation. Jobs already marked ineligible or skipped go in the exclusions. Your preference ranking and application choices remain human decisions.
+
+Run the feature's regression checks with `python3 -m unittest discover -p test_shortlist.py`.

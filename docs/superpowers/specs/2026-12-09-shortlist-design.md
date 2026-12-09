@@ -35,3 +35,7 @@ The BPMN diagram has a second pool for this batch workflow, with HUMAN operator,
 ## Verification
 
 Use all ten saved revised reviews as the demonstration batch. Verify that each appears exactly once, known-ineligible jobs are excluded, and ranking reasons refer to captured information. Check malformed input, missing selected versions, invalid or duplicate IDs, incomplete coverage, duplicate saves, and compatibility with the base's original output format. Confirm that an empty eligible shortlist is a valid saved result when all jobs are excluded.
+
+## Implementation entry points
+
+The PROGRAM load and save steps use shortlist.py. Run python3 shortlist.py load --version output-revised.json, then pass the approved JSON to python3 shortlist.py save <batch-name> --version output-revised.json through standard input. The AI AGENT step follows skills/compare-postings/SKILL.md. The program reuses save-record.py for record validation and atomic output publication. Source hashes and the criteria hash ensure that the saved decision matches the batch the user reviewed.
