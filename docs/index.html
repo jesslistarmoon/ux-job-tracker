@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX Job Tracker — Jessica Li</title>
+<style>
+:root { color-scheme: light; --ink:#202d35; --muted:#455963; --line:#c6d1d6; --accent:#14566c; }
+* { box-sizing:border-box; }
+body { margin:0; font:17px/1.65 system-ui,sans-serif; color:var(--ink); background:#f7f9f9; }
+main { max-width:960px; margin:auto; padding:48px 24px 72px; }
+h1 { font-size:clamp(2rem,5vw,3.1rem); line-height:1.15; margin:0 0 16px; }
+h2 { margin-top:40px; line-height:1.25; }
+h3 { margin-top:28px; }
+p { max-width:76ch; }
+a { color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere; }
+.lead { font-size:1.15rem; color:var(--muted); }
+figure { margin:24px 0; background:white; border:1px solid var(--line); padding:12px; }
+figure img { width:100%; height:auto; display:block; }
+figcaption { font-size:.9rem; color:var(--muted); margin-top:10px; }
+table { border-collapse:collapse; width:100%; background:white; }
+th,td { padding:12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+code { font-size:.92em; }
+pre { padding:16px; background:#eaf0f2; overflow:auto; font-size:.9rem; }
+footer { border-top:1px solid var(--line); margin-top:48px; padding-top:16px; color:var(--muted); }
+</style>
+</head>
+<body><main>
+<h1>UX Job Tracker</h1>
+<p class="lead">A local workflow for choosing which product design jobs to focus on and preparing portfolio evidence for them.</p>
+<p>This tracker is for an early-career designer looking for entry-level product design roles, especially B2B SaaS and complex software. It reviews a saved job posting, compares several reviews to build a shortlist, and matches documented portfolio evidence to the requirements of a selected job. A person reviews the agent's suggestions before a local program saves the result.</p>
+<p><a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/README.md">Read the setup and run instructions</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker">Browse the public repository</a></p>
+<h2>The workflow</h2>
+<figure><a href="workflow.png"><img src="workflow.png" alt="Three BPMN pools showing single-posting review, job shortlisting, and portfolio matching, each divided into Human operator, AI Agent and Program lanes."></a>
+<figcaption>Open the image to inspect all three workflows. Each pool shows one kind of run, its trigger, its saved state, and its success or error endings.</figcaption></figure>
+<h2>Design decisions</h2>
+<h3>Dividing the work</h3>
+<p>The agent handles judgments such as fit, relative priority, and evidence relevance. A person chooses inputs, checks the reasons, and approves decisions. Python handles record validation, exact source selection, and saving. These roles make it possible to inspect a recommendation before it becomes a saved decision.</p>
+<p><a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/skills/compare-postings/SKILL.md#L8">Job comparison skill</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/skills/match-portfolio/SKILL.md#L8">Portfolio matching skill</a></p>
+<h3>What triggers a run</h3>
+<p>Every run starts with a human request. One posting review begins with a selected posting. A shortlist begins with a selected saved-review version. A portfolio match begins with a posting ID and a portfolio file. When the laptop is off, the workflow waits for the next request. Saved inputs remain available for a later run.</p>
+<p><a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/shortlist.py">Shortlist command entry point</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/portfolio_match.py">Portfolio command entry point</a></p>
+<h3>How state is stored</h3>
+<p>The examples folder keeps each captured input beside its original and revised reviews. Approved shortlists and portfolio matches have their own folders. Each saved comparison includes its source data, filenames, and content hashes. A changed source requires the reviewer to reload the comparison. New run names preserve earlier results.</p>
+<p><a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/shortlists/round-1-demo.json">Saved ten-job shortlist</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/matches/doordash-demo.json">Saved DoorDash evidence match</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/portfolio_match.py">Source snapshot checks</a></p>
+<h3>What each part can touch</h3>
+<p>The single-posting fit skill reads the chosen posting and screening criteria. The batch comparison and portfolio skills receive prepared packets, with documented evidence and open questions. They return drafts in chat. The person approves what is saved. Local commands read the selected source folders and create an output in the appropriate destination folder. Simple filenames and descriptor-relative reads reject paths that could escape the intended folder or follow a symbolic link. Skill instructions define the agent's intended scope; the surrounding environment determines its actual permissions.</p>
+<p><a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/skills/assess-posting/SKILL.md">Single-posting access instructions</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/shortlist.py#L16">Local file access checks</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/portfolio_match.py">Portfolio input access</a></p>
+<h3>How failures are handled</h3>
+<p>Missing or malformed reviews produce an error naming the source. Incomplete rankings, unknown evidence references, and changed input snapshots are rejected. A complete temporary file is published atomically, so two attempts at the same output name leave one complete saved result. A retry reports that the file exists, and a new name creates a new run. Incorrect interpretation can still pass structural checks, so human review remains necessary. The captured job postings are dated snapshots and their current availability needs checking before an application.</p>
+<p><a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/save-record.py#L76">Atomic publication</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/test_shortlist.py">Shortlist failure tests</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/test_portfolio_match.py">Portfolio failure tests</a></p>
+<h2>Two feature rounds</h2>
+<h3>Round 1 — Compare jobs and build a shortlist</h3>
+<p>The PS5 base reviewed one job at a time. Round 1 adds a comparison across saved reviews, with an explained order and eligibility exclusions. The ten-job demonstration places DoorDash first because the captured role is a full-time new-grad product design position in preferred cities. It flags uncertain start timing and portfolio requirements. Anduril, ServiceNow, and T-Mobile appear in the exclusions for recorded enrollment conflicts.</p>
+<p><a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/docs/superpowers/specs/2026-12-09-shortlist-design.md">Round 1 spec</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/docs/superpowers/plans/2026-12-09-shortlist-plan.md">Round 1 plan</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/compare/f900db5^...eb4b7d8">Round 1 implementation commits</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/shortlists/round-1-demo.json">Inspect the saved shortlist</a></p>
+<h3>Round 2 — Match portfolio projects to a job</h3>
+<p>Round 2 connects a selected job to documented portfolio evidence. For the saved DoorDash role, it recommends Motion Kitchen first for working interaction prototypes and Contrast Check second for accessibility and a documented product decision. Each requirement receives a supported, partial, or gap judgment with evidence references. The demo keeps Figma use, precise AI process, personal contribution, and user testing as questions. A degree or availability requirement remains a personal check. These labels describe the evidence available in the summaries.</p>
+<table><thead><tr><th>Saved DoorDash requirement</th><th>Demo result</th></tr></thead><tbody>
+<tr><td>Design fundamentals and an AI case study</td><td>Partial. The projects show UI work and a design decision. The AI case-study narrative needs confirmation.</td></tr>
+<tr><td>Figma and AI prototyping</td><td>Partial. Working prototypes and AI assistance are documented. Figma use and the personal process remain open.</td></tr>
+<tr><td>Degree and 2027 availability</td><td>Gaps in the project evidence. Confirm these personal facts separately.</td></tr>
+</tbody></table>
+<p><a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/docs/superpowers/specs/2026-12-09-portfolio-match-design.md">Round 2 spec</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/docs/superpowers/plans/2026-12-09-portfolio-match-plan.md">Round 2 plan</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/compare/4c03b54^...2f75d34">Round 2 implementation commits</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/matches/doordash-demo.json">Inspect the saved match</a></p>
+<h2>Try it on your laptop</h2>
+<p>Clone the repository and use Python 3 on macOS or Linux. The agent steps can be run in a coding assistant by asking it to follow the named skill. The commands below load the existing demonstration inputs.</p>
+<pre><code>git clone https://github.com/jesslistarmoon/ux-job-tracker.git
+cd ux-job-tracker
+python3 shortlist.py load --version output-revised.json
+python3 portfolio_match.py load doordash
+python3 -m unittest discover</code></pre>
+<p><a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/README.md">See how to review and save results</a> · <a href="https://github.com/jesslistarmoon/ux-job-tracker/blob/0d198185570c7a2dfcd7b726e1b5cd637317500a/ROUNDS.md">Read the recorded feature decisions</a></p><footer>Jessica Li · SI 212 final project · December 2026</footer></main></body></html>
