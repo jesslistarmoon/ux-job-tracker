@@ -2,6 +2,7 @@
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="definitions" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.50.1">
   <bpmn:collaboration id="collaboration">
     <bpmn:participant id="workflow" name="UX posting tracker" processRef="workflow_process" />
+    <bpmn:participant id="shortlist_workflow" name="Compare saved jobs" processRef="shortlist_process" />
   </bpmn:collaboration>
   <bpmn:process id="workflow_process" isExecutable="false">
     <bpmn:laneSet id="lanes">
@@ -131,6 +132,130 @@
     <bpmn:dataObject id="approved_record_object" />
     <bpmn:dataObjectReference id="approved_record" name="Approved record (command input)" dataObjectRef="approved_record_object" />
     <bpmn:dataStoreReference id="criteria" name="Screening criteria (criteria.md)" />
+  </bpmn:process>
+  <bpmn:process id="shortlist_process" isExecutable="false">
+    <bpmn:laneSet id="shortlist_lanes">
+      <bpmn:lane id="shortlist_lane_human" name="HUMAN operator">
+        <bpmn:flowNodeRef>shortlist_requested</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>choose_batch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>approve_shortlist</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="shortlist_lane_agent" name="AI AGENT">
+        <bpmn:flowNodeRef>compare_jobs</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="shortlist_lane_program" name="PROGRAM">
+        <bpmn:flowNodeRef>load_batch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>batch_loaded</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>save_shortlist</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>shortlist_saved_check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>shortlist_saved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>batch_failed</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>shortlist_failed</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="shortlist_requested" name="Shortlist requested">
+      <bpmn:outgoing>shortlist_to_choose_batch</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="choose_batch" name="Choose saved review version">
+      <bpmn:incoming>shortlist_to_choose_batch</bpmn:incoming>
+      <bpmn:outgoing>shortlist_to_load_batch</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:scriptTask id="load_batch" name="Load and check saved reviews">
+      <bpmn:incoming>shortlist_to_load_batch</bpmn:incoming>
+      <bpmn:outgoing>shortlist_to_batch_loaded</bpmn:outgoing>
+      <bpmn:property id="load_batch_shortlist_examples_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="load_batch_reads_shortlist_examples">
+        <bpmn:sourceRef>shortlist_examples</bpmn:sourceRef>
+        <bpmn:targetRef>load_batch_shortlist_examples_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="load_batch_writes_shortlist_batch">
+        <bpmn:targetRef>shortlist_batch</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:scriptTask>
+    <bpmn:exclusiveGateway id="batch_loaded" name="Reviews loaded?">
+      <bpmn:incoming>shortlist_to_batch_loaded</bpmn:incoming>
+      <bpmn:outgoing>shortlist_to_compare_jobs</bpmn:outgoing>
+      <bpmn:outgoing>shortlist_to_batch_failed</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="compare_jobs" name="Compare jobs and explain priority">
+      <bpmn:incoming>shortlist_to_compare_jobs</bpmn:incoming>
+      <bpmn:outgoing>shortlist_to_approve_shortlist</bpmn:outgoing>
+      <bpmn:property id="compare_jobs_shortlist_batch_input" name="__targetRef_placeholder" />
+      <bpmn:property id="compare_jobs_shortlist_criteria_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="compare_jobs_reads_shortlist_batch">
+        <bpmn:sourceRef>shortlist_batch</bpmn:sourceRef>
+        <bpmn:targetRef>compare_jobs_shortlist_batch_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="compare_jobs_reads_shortlist_criteria">
+        <bpmn:sourceRef>shortlist_criteria</bpmn:sourceRef>
+        <bpmn:targetRef>compare_jobs_shortlist_criteria_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="compare_jobs_writes_shortlist_draft">
+        <bpmn:targetRef>shortlist_draft</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="approve_shortlist" name="Review and approve shortlist">
+      <bpmn:incoming>shortlist_to_approve_shortlist</bpmn:incoming>
+      <bpmn:outgoing>shortlist_to_save_shortlist</bpmn:outgoing>
+      <bpmn:property id="approve_shortlist_shortlist_draft_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="approve_shortlist_reads_shortlist_draft">
+        <bpmn:sourceRef>shortlist_draft</bpmn:sourceRef>
+        <bpmn:targetRef>approve_shortlist_shortlist_draft_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="approve_shortlist_writes_shortlist_approved">
+        <bpmn:targetRef>shortlist_approved</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:userTask>
+    <bpmn:scriptTask id="save_shortlist" name="Validate and save shortlist">
+      <bpmn:incoming>shortlist_to_save_shortlist</bpmn:incoming>
+      <bpmn:outgoing>shortlist_to_shortlist_saved_check</bpmn:outgoing>
+      <bpmn:property id="save_shortlist_shortlist_approved_input" name="__targetRef_placeholder" />
+      <bpmn:property id="save_shortlist_shortlist_examples_input" name="__targetRef_placeholder" />
+      <bpmn:dataInputAssociation id="save_shortlist_reads_shortlist_approved">
+        <bpmn:sourceRef>shortlist_approved</bpmn:sourceRef>
+        <bpmn:targetRef>save_shortlist_shortlist_approved_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation id="save_shortlist_reads_shortlist_examples">
+        <bpmn:sourceRef>shortlist_examples</bpmn:sourceRef>
+        <bpmn:targetRef>save_shortlist_shortlist_examples_input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation id="save_shortlist_writes_shortlists_store">
+        <bpmn:targetRef>shortlists_store</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:scriptTask>
+    <bpmn:exclusiveGateway id="shortlist_saved_check" name="Shortlist saved?">
+      <bpmn:incoming>shortlist_to_shortlist_saved_check</bpmn:incoming>
+      <bpmn:outgoing>shortlist_to_shortlist_saved</bpmn:outgoing>
+      <bpmn:outgoing>shortlist_to_shortlist_failed</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="shortlist_saved" name="Shortlist saved">
+      <bpmn:incoming>shortlist_to_shortlist_saved</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="batch_failed" name="Batch issue reported">
+      <bpmn:incoming>shortlist_to_batch_failed</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="shortlist_failed" name="Shortlist save issue reported">
+      <bpmn:incoming>shortlist_to_shortlist_failed</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="shortlist_to_choose_batch" sourceRef="shortlist_requested" targetRef="choose_batch" />
+    <bpmn:sequenceFlow id="shortlist_to_load_batch" sourceRef="choose_batch" targetRef="load_batch" />
+    <bpmn:sequenceFlow id="shortlist_to_batch_loaded" sourceRef="load_batch" targetRef="batch_loaded" />
+    <bpmn:sequenceFlow id="shortlist_to_compare_jobs" name="yes" sourceRef="batch_loaded" targetRef="compare_jobs" />
+    <bpmn:sequenceFlow id="shortlist_to_batch_failed" name="no" sourceRef="batch_loaded" targetRef="batch_failed" />
+    <bpmn:sequenceFlow id="shortlist_to_approve_shortlist" sourceRef="compare_jobs" targetRef="approve_shortlist" />
+    <bpmn:sequenceFlow id="shortlist_to_save_shortlist" sourceRef="approve_shortlist" targetRef="save_shortlist" />
+    <bpmn:sequenceFlow id="shortlist_to_shortlist_saved_check" sourceRef="save_shortlist" targetRef="shortlist_saved_check" />
+    <bpmn:sequenceFlow id="shortlist_to_shortlist_saved" name="yes" sourceRef="shortlist_saved_check" targetRef="shortlist_saved" />
+    <bpmn:sequenceFlow id="shortlist_to_shortlist_failed" name="no" sourceRef="shortlist_saved_check" targetRef="shortlist_failed" />
+    <bpmn:dataStoreReference id="shortlist_examples" name="Reviewed postings (examples folder)" />
+    <bpmn:dataStoreReference id="shortlist_criteria" name="Screening criteria (criteria.md)" />
+    <bpmn:dataStoreReference id="shortlists_store" name="Approved shortlists (shortlists folder)" />
+    <bpmn:dataObject id="shortlist_batch_object" />
+    <bpmn:dataObjectReference id="shortlist_batch" name="Selected batch (memory and chat)" dataObjectRef="shortlist_batch_object" />
+    <bpmn:dataObject id="shortlist_draft_object" />
+    <bpmn:dataObjectReference id="shortlist_draft" name="Draft shortlist (chat)" dataObjectRef="shortlist_draft_object" />
+    <bpmn:dataObject id="shortlist_approved_object" />
+    <bpmn:dataObjectReference id="shortlist_approved" name="Approved shortlist (command input)" dataObjectRef="shortlist_approved_object" />
   </bpmn:process>
   <bpmndi:BPMNDiagram id="diagram">
     <bpmndi:BPMNPlane id="plane" bpmnElement="collaboration">
@@ -296,6 +421,175 @@
       <bpmndi:BPMNEdge id="save_record_writes_posting_result_di" bpmnElement="save_record_writes_posting_result">
         <di:waypoint x="1066" y="610" />
         <di:waypoint x="1066" y="635" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="shortlist_workflow_di" bpmnElement="shortlist_workflow" isHorizontal="true">
+        <dc:Bounds x="160" y="793" width="1322" height="673" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_requested_di" bpmnElement="shortlist_requested">
+        <dc:Bounds x="240" y="845" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="choose_batch_di" bpmnElement="choose_batch">
+        <dc:Bounds x="326" y="823" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="load_batch_di" bpmnElement="load_batch">
+        <dc:Bounds x="506" y="1243" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="batch_loaded_di" bpmnElement="batch_loaded">
+        <dc:Bounds x="656" y="1258" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="576" y="1235" width="90" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="compare_jobs_di" bpmnElement="compare_jobs">
+        <dc:Bounds x="786" y="1033" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="approve_shortlist_di" bpmnElement="approve_shortlist">
+        <dc:Bounds x="966" y="823" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="save_shortlist_di" bpmnElement="save_shortlist">
+        <dc:Bounds x="1146" y="1243" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_saved_check_di" bpmnElement="shortlist_saved_check">
+        <dc:Bounds x="1296" y="1258" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1216" y="1235" width="90" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_saved_di" bpmnElement="shortlist_saved">
+        <dc:Bounds x="1396" y="1265" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="batch_failed_di" bpmnElement="batch_failed">
+        <dc:Bounds x="756" y="1265" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_failed_di" bpmnElement="shortlist_failed">
+        <dc:Bounds x="1396" y="1405" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_examples_di" bpmnElement="shortlist_examples">
+        <dc:Bounds x="531" y="1348" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_criteria_di" bpmnElement="shortlist_criteria">
+        <dc:Bounds x="811" y="1138" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlists_store_di" bpmnElement="shortlists_store">
+        <dc:Bounds x="1171" y="1348" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_batch_di" bpmnElement="shortlist_batch">
+        <dc:Bounds x="608" y="1348" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_draft_di" bpmnElement="shortlist_draft">
+        <dc:Bounds x="888" y="1138" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_approved_di" bpmnElement="shortlist_approved">
+        <dc:Bounds x="998" y="928" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_lane_human_di" bpmnElement="shortlist_lane_human" isHorizontal="true">
+        <dc:Bounds x="190" y="793" width="1292" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_lane_agent_di" bpmnElement="shortlist_lane_agent" isHorizontal="true">
+        <dc:Bounds x="190" y="1003" width="1292" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shortlist_lane_program_di" bpmnElement="shortlist_lane_program" isHorizontal="true">
+        <dc:Bounds x="190" y="1213" width="1292" height="253" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="shortlist_to_choose_batch_di" bpmnElement="shortlist_to_choose_batch">
+        <di:waypoint x="276" y="863" />
+        <di:waypoint x="326" y="863" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="shortlist_to_load_batch_di" bpmnElement="shortlist_to_load_batch">
+        <di:waypoint x="426" y="863" />
+        <di:waypoint x="466" y="863" />
+        <di:waypoint x="466" y="1283" />
+        <di:waypoint x="506" y="1283" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="shortlist_to_batch_loaded_di" bpmnElement="shortlist_to_batch_loaded">
+        <di:waypoint x="606" y="1283" />
+        <di:waypoint x="656" y="1283" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="shortlist_to_compare_jobs_di" bpmnElement="shortlist_to_compare_jobs">
+        <di:waypoint x="681" y="1258" />
+        <di:waypoint x="681" y="1073" />
+        <di:waypoint x="786" y="1073" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="687" y="1240" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="shortlist_to_batch_failed_di" bpmnElement="shortlist_to_batch_failed">
+        <di:waypoint x="706" y="1283" />
+        <di:waypoint x="756" y="1283" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="712" y="1265" width="14" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="shortlist_to_approve_shortlist_di" bpmnElement="shortlist_to_approve_shortlist">
+        <di:waypoint x="886" y="1073" />
+        <di:waypoint x="926" y="1073" />
+        <di:waypoint x="926" y="863" />
+        <di:waypoint x="966" y="863" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="shortlist_to_save_shortlist_di" bpmnElement="shortlist_to_save_shortlist">
+        <di:waypoint x="1066" y="863" />
+        <di:waypoint x="1106" y="863" />
+        <di:waypoint x="1106" y="1283" />
+        <di:waypoint x="1146" y="1283" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="shortlist_to_shortlist_saved_check_di" bpmnElement="shortlist_to_shortlist_saved_check">
+        <di:waypoint x="1246" y="1283" />
+        <di:waypoint x="1296" y="1283" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="shortlist_to_shortlist_saved_di" bpmnElement="shortlist_to_shortlist_saved">
+        <di:waypoint x="1346" y="1283" />
+        <di:waypoint x="1396" y="1283" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1352" y="1265" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="shortlist_to_shortlist_failed_di" bpmnElement="shortlist_to_shortlist_failed">
+        <di:waypoint x="1321" y="1308" />
+        <di:waypoint x="1321" y="1423" />
+        <di:waypoint x="1396" y="1423" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1327" y="1312" width="14" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="load_batch_writes_shortlist_batch_di" bpmnElement="load_batch_writes_shortlist_batch">
+        <di:waypoint x="556" y="1323" />
+        <di:waypoint x="608" y="1373" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="load_batch_reads_shortlist_examples_di" bpmnElement="load_batch_reads_shortlist_examples">
+        <di:waypoint x="556" y="1348" />
+        <di:waypoint x="556" y="1323" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="compare_jobs_writes_shortlist_draft_di" bpmnElement="compare_jobs_writes_shortlist_draft">
+        <di:waypoint x="836" y="1113" />
+        <di:waypoint x="888" y="1163" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="compare_jobs_reads_shortlist_batch_di" bpmnElement="compare_jobs_reads_shortlist_batch">
+        <di:waypoint x="626" y="1348" />
+        <di:waypoint x="836" y="1113" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="compare_jobs_reads_shortlist_criteria_di" bpmnElement="compare_jobs_reads_shortlist_criteria">
+        <di:waypoint x="836" y="1138" />
+        <di:waypoint x="836" y="1113" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="approve_shortlist_writes_shortlist_approved_di" bpmnElement="approve_shortlist_writes_shortlist_approved">
+        <di:waypoint x="1016" y="903" />
+        <di:waypoint x="1016" y="928" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="approve_shortlist_reads_shortlist_draft_di" bpmnElement="approve_shortlist_reads_shortlist_draft">
+        <di:waypoint x="906" y="1138" />
+        <di:waypoint x="1016" y="903" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_shortlist_writes_shortlists_store_di" bpmnElement="save_shortlist_writes_shortlists_store">
+        <di:waypoint x="1196" y="1323" />
+        <di:waypoint x="1196" y="1348" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_shortlist_reads_shortlist_approved_di" bpmnElement="save_shortlist_reads_shortlist_approved">
+        <di:waypoint x="1016" y="978" />
+        <di:waypoint x="1196" y="1243" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="save_shortlist_reads_shortlist_examples_di" bpmnElement="save_shortlist_reads_shortlist_examples">
+        <di:waypoint x="581" y="1373" />
+        <di:waypoint x="1146" y="1283" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
