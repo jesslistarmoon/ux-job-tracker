@@ -122,7 +122,7 @@ def main():
         output_name = save(args.posting_id, json.load(sys.stdin), args.revision)
     except (OSError, ValueError) as error:
         parser.exit(1, f"Save failed: {error}\n")
-    print(f"Saved ps5/examples/{args.posting_id}/{output_name}")
+    print(f"Saved examples/{args.posting_id}/{output_name}")
 
 
 if __name__ == "__main__":
